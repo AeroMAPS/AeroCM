@@ -1048,7 +1048,7 @@ def background_species_quantities_function(
 
     if end_year > BACKGROUND_SCENARIO_END_YEAR:
         # World CO2
-        constant_co2 = (background_scenario_data_df["CO2"].values[-1]) * np.ones(
+        constant_co2 = (background_scenario_data_df["CO2"].values[-1] / 1000) * np.ones(
             end_year - BACKGROUND_SCENARIO_END_YEAR
         )
         background_species_quantities["background_CO2"] = np.concatenate(
