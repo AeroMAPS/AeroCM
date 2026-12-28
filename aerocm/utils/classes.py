@@ -20,8 +20,9 @@ class ClimateModel(ABC):
         End year of the simulation.
     specie_name : str
         Name of the species.
-    specie_inventory : list or np.ndarray
-        Emission profile for the species.
+    specie_inventory : list, np.ndarray or pd.Series
+        Emission profile for the species in simulation order. For a pandas Series,
+        only the values are used. Index labels are ignored.
     specie_settings : dict
         Dictionary containing species settings.
     model_settings : dict
@@ -57,7 +58,7 @@ class ClimateModel(ABC):
         start_year: int,
         end_year: int,
         specie_name: str,
-        specie_inventory: list | np.ndarray,
+        specie_inventory: list | np.ndarray | pd.Series,
         specie_settings: dict,
         model_settings: dict,
     ):
@@ -71,8 +72,9 @@ class ClimateModel(ABC):
             End year of the simulation.
         specie_name : str
             Name of the species.
-        specie_inventory : list or np.ndarray
-            Emission profile for the species.
+        specie_inventory : list, np.ndarray or pd.Series
+            Emission profile for the species in simulation order. For a pandas Series,
+            only the values are used. Index labels are ignored.
         specie_settings : dict
             Dictionary containing species settings.
         model_settings : dict
@@ -82,6 +84,8 @@ class ClimateModel(ABC):
         # --- Validate parameters ---
         self.validate_model_settings(model_settings)
         self.validate_specie_settings(specie_name, specie_settings)
+        if isinstance(specie_inventory, pd.Series):
+            specie_inventory = specie_inventory.to_numpy()
         self.validate_inventory(start_year, end_year, specie_inventory)
 
         # --- Store parameters ---
@@ -169,7 +173,10 @@ class ClimateModel(ABC):
                 )
 
     def validate_inventory(
-        self, start_year: int, end_year: int, specie_inventory: list | np.ndarray
+        self,
+        start_year: int,
+        end_year: int,
+        specie_inventory: list | np.ndarray | pd.Series,
     ):
         """Validate the provided emission inventory.
 
@@ -179,7 +186,7 @@ class ClimateModel(ABC):
             Start year of the simulation.
         end_year : int
             End year of the simulation.
-        specie_inventory : list or np.ndarray
+        specie_inventory : list, np.ndarray or pd.Series
             Emission profile to validate.
 
         Raises
