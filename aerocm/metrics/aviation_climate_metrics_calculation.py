@@ -33,6 +33,7 @@ class AviationClimateMetricsCalculation:
         List of non-CO2 species to include in the calculation (e.g. ["Contrails", "Soot - ARI"]).
     species_inventory : dict | None, optional
         A dictionary containing emission profiles for each species when using the 'scenario' profile.
+        Units are those of AviationClimateSimulation: kg per year, and km flown per year for contrails.
     species_settings : dict | None, optional
         A dictionary containing settings for each species.
     model_settings : dict | None, optional
@@ -115,7 +116,19 @@ class AviationClimateMetricsCalculation:
         Returns
         -------
         dict | pd.DataFrame
-            Results of the climate metrics calculation.
+            Results of the climate metrics calculation. For the 'pulse', 'step' and 'combined'
+            profiles, a unit is 1 kg of the species, or 1 km flown for contrails, emitted once
+            or every year depending on the profile:
+
+            - "agwp_rf", "agwp_erf", "aegwp_rf", "aegwp_erf": W/m^2 year per unit
+            - "agtp", "atr": °C per unit
+            - "iagtp": °C year per unit
+            - "gwp_rf", "gwp_erf", "egwp_rf", "egwp_erf", "gtp", "igtp", "ratr": ratios to CO2,
+              in kg CO2 per unit. With 'combined', the species is emitted every year and CO2
+              once, so they are in kg CO2 per unit per year.
+
+            The absolute metrics (first three items) are returned only if
+            include_absolute_metrics is True.
         """
 
         # --- Extract simulation parameters ---
