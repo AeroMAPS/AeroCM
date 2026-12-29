@@ -75,7 +75,7 @@ def plot_simulation_results(
     ds : xr.Dataset
         Dataset with dimensions (species, year).
     data_var : str
-        Name of the data variable to plot (e.g. 'temperature_change').
+        Name of the data variable to plot (e.g. 'temperature').
     species : list[str], optional
         Species names to plot. If None, all species are plotted.
     title : str, optional
