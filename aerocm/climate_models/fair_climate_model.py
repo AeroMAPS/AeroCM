@@ -157,7 +157,9 @@ class FairClimateModel(ClimateModel):
         Returns
         -------
         output_data : dict
-            Dictionary containing the results of the FaIR climate model.
+            Dictionary containing the results of the FaIR climate model, one value per year:
+            "radiative_forcing" and "effective_radiative_forcing" in W/m^2, and
+            "temperature" (temperature change) in °C.
         """
 
         # --- Extract species settings ---
@@ -201,12 +203,12 @@ class FairClimateModel(ClimateModel):
         elif specie_name == "Soot - ARI":
             processed_inventory = (
                 specie_inventory / 10**9
-            )  # Conversion from kgSO2 to MtSO2
+            )  # Conversion from kgBC to MtBC
 
         elif specie_name == "Sulfur - ARI":
             processed_inventory = (
                 specie_inventory / 10**9
-            )  # Conversion from kgBC to MtBC
+            )  # Conversion from kgSO2 to MtSO2
 
         elif specie_name == "Contrails":
             contrails_saturation_reference_year = 2018

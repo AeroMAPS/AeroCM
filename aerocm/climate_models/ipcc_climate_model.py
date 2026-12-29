@@ -132,7 +132,9 @@ class IPCCClimateModel(ClimateModel):
         Returns
         -------
         output_data : dict
-            Dictionary containing the results of the LWE climate model.
+            Dictionary containing the results of the IPCC climate model, one value per year:
+            "radiative_forcing" and "effective_radiative_forcing" in W/m^2, and
+            "temperature" (temperature change) in °C.
         """
 
         # --- Extract species settings ---

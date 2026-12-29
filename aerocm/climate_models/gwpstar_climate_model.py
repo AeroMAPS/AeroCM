@@ -129,7 +129,9 @@ class GWPStarClimateModel(ClimateModel):
         Returns
         -------
         output_data : dict
-            Dictionary containing the results of the climate model.
+            Dictionary containing the results of the GWP* climate model, one value per year:
+            "radiative_forcing" and "effective_radiative_forcing" in W/m^2, and
+            "temperature" (temperature change) in °C.
         """
 
         # --- Extract model settings ---

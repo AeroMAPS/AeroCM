@@ -26,7 +26,17 @@ class AviationClimateSimulation:
     end_year : int
         The ending year of the simulation.
     species_inventory : dict
-        A dictionary where keys are species names and values are arrays of emissions over time.
+        A dictionary where keys are species names and values are arrays of emissions over time,
+        with one value per year from start_year to end_year. Units by species:
+
+        - "CO2": kg CO2
+        - "Contrails": km flown
+        - "Contrails correction factors": no unit, multiplies the contrail distance
+        - "NOx", "NOx - ST O3", "NOx - CH4 and induced": kg NOx
+        - "H2O": kg H2O
+        - "Soot", "Soot - ARI", "Soot - ACI": kg black carbon
+        - "Sulfur", "Sulfur - ARI", "Sulfur - ACI": kg SO2
+        - "H2 leakage" and its components ("H2 leakage - ..."): kg H2
     species_settings : dict, optional
         A dictionary where keys are species names and values are dictionaries of settings for each species.
     model_settings : dict, optional
@@ -73,7 +83,7 @@ class AviationClimateSimulation:
     ...     species_settings,
     ...     model_settings
     ... ).run(return_xr=True)
-    >>> plot_simulation_results(results, data_var="temperature_change", species=["CO2", "Non-CO2"], stacked=True)
+    >>> plot_simulation_results(results, data_var="temperature", species=["CO2", "Non-CO2"], stacked=True)
     ```
     """
 
@@ -112,7 +122,9 @@ class AviationClimateSimulation:
         Returns
         -------
         dict or xr.Dataset
-            Results of the climate simulation.
+            Results of the climate simulation, one value per year. "radiative_forcing" and
+            "effective_radiative_forcing" are in W/m^2 and "temperature", the temperature
+            change due to the species, is in °C.
         """
 
         # --- Extract species and their settings ---
